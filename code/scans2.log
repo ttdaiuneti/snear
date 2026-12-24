@@ -1,0 +1,13 @@
+table                                16         32         64        128  32+branch  64+branch
+electrical-grid-stability min       0.60       0.57       0.59       0.66       0.69       0.74
+electrical-grid-stability luk       0.40       0.39       0.40       0.47       0.55       0.57
+eeg-eye-state min                  0.91       0.86       0.92       1.01       1.03       1.07
+eeg-eye-state luk                  1.84       1.71       1.78       1.89       2.04       2.07
+house-16h min                      2.73       2.58       2.70       3.01       3.66       3.64
+house-16h luk                      3.35       3.11       3.22       3.59       4.47       4.43
+creditcard min                     1.18       1.16       1.18       1.35       1.38       1.50
+creditcard luk                     0.95       0.88       0.84       0.86       1.17       1.18
+scene min                          0.56       0.59       0.67       0.81       0.70       0.78
+scene luk                          0.39       0.38       0.40       0.44       0.51       0.51
+madelon min                        1.52       1.62       1.90       2.44       1.79       2.06
+madelon luk                        0.84       0.84       0.91       1.02       1.11       1.14

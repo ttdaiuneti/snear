@@ -1,0 +1,2 @@
+rational arithmetic: runs 2520 different 0
+runs 20000 different from the definition 0 steps by phase {'sort': 10430, 'list': 7933, 'SHARED': 9178, 'separate': 6724, 'TREE': 4767, 'SCAN': 4767, 'PLAIN': 12368, 'matrix': 6403}

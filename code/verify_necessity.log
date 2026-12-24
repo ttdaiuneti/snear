@@ -1,0 +1,6 @@
+min                triangular tables 6000, condition fails in 3660, counterexamples 0
+lukasiewicz        triangular tables 6000, condition fails in 3916, counterexamples 0
+product            triangular tables 6000, condition fails in 3943, counterexamples 0
+drastic            triangular tables 6000, condition fails in 3593, counterexamples 0
+nilpotent minimum  triangular tables 6000, condition fails in 3732, counterexamples 0
+product            Gaussian   tables 3000, condition fails in 2086, counterexamples 0

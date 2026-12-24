@@ -1,0 +1,71 @@
+{
+ "code": {
+  "frs3.py": "a871a75122af830640c25ba45d9c5df706a61a7b21d0cebf6ff51c0fa0993b98",
+  "unit.py": "2bf3a34b633f81c5b46d60be0332c63db6aaa373861ebeb5c73dfae201a7618d",
+  "scans.py": "c462efcab2574ebd0801c319cc2a5277626884a10d7567e4e8cf1a4607ad3f5d",
+  "scans4.py": "975cdb01f2b3c3e3c0ebac8949dc23c1afd58efbdf257983d0f8f6242a6ca637",
+  "repeat.py": "43e64dd3686e987426f0fd0cf67374aeded8b48444816655094db8071793cf16",
+  "small.py": "738032480c0e4b60953586a6f97b7e970d904acc663ac877f51294357ba38683",
+  "scale.py": "09d5f57a81b6fc99320711f3b030da9673198e5e2107435c398e207b0cc8526f",
+  "scale2.py": "792ca5e115c0daf9ae9e3da408315993b7eaa18f72967d9995f117f36746d9e0",
+  "full.py": "5cb48361b4415694bd1c21af2874be2ebdf3450ee8a1af28090c75d239acfe27",
+  "pairs.py": "8504dba5898088d19b8392ac41fd92621a774389568ab6c1f3a925a7706a92c1",
+  "factors.py": "95403053400cf423a24d4810b9e2b84d30daa90381e23d4241c01c02091e7ec6",
+  "fetch_data.py": "e4b1c826ab37b0f49d5e3ce423f6e4bed47cc25e362bae3c99a45cbadcdb68d8"
+ },
+ "results": {
+  "repeat": "6d150a300bee2691e6effcf7564f1185f4eaceb438be3f34e4d0701349ef27cb",
+  "small": "8d17d68d52cc7be44144505b27cbb160510e1d85b3a720f44d92899ec97a4e6c",
+  "scale": "e77cf9576f24f7f2169eefabd57dd7d84d7b311f2c886e8e0a47911ba9eb64fd",
+  "scale2": "26306c3a01ab924016785ec1cf9145f3e3efd41b7a3d9cb83c0511cfc051be7e",
+  "full": "903417d26ce6826e1ee9da8939c6c6b5fda224544ccbaa6975f9d1801483eae0",
+  "pairs": "249ab390dd9db113cc291e92c63854f68d4e2d69a2bca294659fa09610b13765",
+  "factors": "bdbc2ae8855b71c74e74bca4456361e5904b9379ecf1f5dc242ef77c4af2abd5"
+ },
+ "data": {
+  "electrical-grid-stability": "edf930039783f40ad31604eb7be77b4f71060031441a159a802200cf3d4a3c0e",
+  "gas-drift": "69a7fbc9438aadc85c6a6a8afecaa67dc48ee8f8bf45cd95a5099e25043b7e51",
+  "eeg-eye-state": "659d180bf03a0c7cf69f0a39e072ba614ad84bc4a969f265d08e0eff92f76c6d",
+  "house-16h": "9dc08ec7708435d953d46e88e269a0e9be1c6e26fb9c7c07f12f0a8abc1de5ac",
+  "internet-firewall": "67c8017f081a7a00c28809cdd49fd3625980c886c304126bb5ecbbe7d4b2e95e",
+  "jannis": "639185e42f49c06fc331745cc677c72522155661026489feacd42aff4da441fb",
+  "numerai28-6": "ce7a6c4377dc5a362c1ddfa58ee2950af70e9fc1ba5c6c341a4f1a05ad1013a9",
+  "vehicle-sensit": "af776f45f1fa826d3cfeb238fbf1d9a4684053b5f9b2fbad9727dcedefa66c50",
+  "creditcard": "db01ec3d6e4a337d0188802d35b8d6e3c71c61abb7b20718e95b396551efe0bb",
+  "hls4ml-jets": "38e6966397ead00b097e53a150db15c09cb689caed6cc4d8a8c000fb0fbdd3a3",
+  "miniboone": "a8f804cf2e68fd38bef44a8717f81827de514cd95347b032b0b7c6c53ccaea55",
+  "scene": "bf8efb6d83e9817edcebe9b75ad8aa9b54dad50cf8268baca8cbd1d58e7dac57",
+  "madelon": "b6696cd6768d57f2da49df1e84846223fe1cf301d664b7751496e52284c66c35",
+  "usps": "e60dc8fd3267a4e2db2870946b78e3506ab13cdfe14746a3cb6777067f1d6cbf",
+  "isolet": "17fd39b1709c509c7e31cdf39775307fd541f267fc1a227f52932bf49ed170f4",
+  "gisette": "4728595a92281bfe078468303b62e7f2b7b83d0ab0b41d1392b4c7e834e83f29"
+ },
+ "full_size_data": {
+  "creditcard": {
+   "openml": 1597,
+   "sha256_arrays": "2a2c1c79c0ff15346bbe46b047b9bbf1edb1e599ec1a70ffc5a6c7c679149aff",
+   "n": 284807,
+   "m": 29
+  },
+  "miniboone": {
+   "openml": 41150,
+   "sha256_arrays": "ba09a6b7b7a96db861fb3226056cf769f66aa0f3e90efd9e142426f5f54ce553",
+   "n": 130064,
+   "m": 50
+  },
+  "hls4ml-jets": {
+   "openml": 42468,
+   "sha256_arrays": "eadab7dd4b11d27d3e6b057cfd43c585148a31115bc7c6f5f61442c6973d60b5",
+   "n": 830000,
+   "m": 16
+  }
+ },
+ "python": "3.9.6",
+ "system": "macOS-26.6.2-arm64-arm-64bit",
+ "packages": {
+  "numpy": "2.0.2",
+  "numba": "0.60.0",
+  "scikit-learn": "1.6.1",
+  "pandas": "2.3.3"
+ }
+}

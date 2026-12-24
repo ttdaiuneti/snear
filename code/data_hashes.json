@@ -1,0 +1,107 @@
+{
+ "electrical-grid-stability": {
+  "sha256": "52ecc9db9136f3737cb71c92565c8719dd876cacf3c87695b70fb6a898945706",
+  "n": 10000,
+  "m": 12
+ },
+ "gas-drift": {
+  "sha256": "3c668ff9ddd5f69636874b5729859a4662a7b7ac2e347649f763f697be5310a3",
+  "n": 13910,
+  "m": 128
+ },
+ "eeg-eye-state": {
+  "sha256": "2d3240a034b86346a1fa2e3b3f8e7eb9854b36a30e7894aa172e93280fb39c2d",
+  "n": 14980,
+  "m": 14
+ },
+ "house-16h": {
+  "sha256": "7a40eb42dec9bcd1350b8256362eaed5a528172db30d87d7f5fcf877e7376815",
+  "n": 22784,
+  "m": 16
+ },
+ "internet-firewall": {
+  "sha256": "254b6e129b6ad53ac41ca332213999b5515222bba14223ad6e7b402c1995a832",
+  "n": 65532,
+  "m": 11
+ },
+ "jannis": {
+  "sha256": "b8aa74c4a22fc2cc0e84c69d204bdf2f55b75da9420a00ed4ecbe39d9f44eb25",
+  "n": 83733,
+  "m": 54
+ },
+ "numerai28-6": {
+  "sha256": "9ac32d53924c6ea1a0705d48f3c73a0d0763a7e538262e82a576256c7033c2ae",
+  "n": 96320,
+  "m": 21
+ },
+ "vehicle-sensit": {
+  "sha256": "d850a67aebfe4ee26046937b8522df1c6911d46b4cd07c9f4b61cfc42022dd6c",
+  "n": 98528,
+  "m": 100
+ },
+ "creditcard": {
+  "sha256": "7cf764a4b37947806549d7d9b35498c66bcb75f3ec05ed81e4243e848d1319d1",
+  "n": 100000,
+  "m": 29
+ },
+ "hls4ml-jets": {
+  "sha256": "798c16544f7042eb03a41e97e47a257a777cd5335c76353108efc7104bf7bd58",
+  "n": 100000,
+  "m": 16
+ },
+ "miniboone": {
+  "sha256": "3a6203287a729dc010eac1ea7eb20966aaffb610bd3cdb339904c2bf633b2840",
+  "n": 100000,
+  "m": 50
+ },
+ "scene": {
+  "sha256": "21a60e88f21d1bb6878da7a698c98db283aa75ed32c4617cadd70de4c33cac34",
+  "n": 2407,
+  "m": 294
+ },
+ "madelon": {
+  "sha256": "ca9a25e41cb38e4c11bb83935920e04145417f66e0b7abbfaf6725d4f32c3a5a",
+  "n": 2600,
+  "m": 331
+ },
+ "usps": {
+  "sha256": "6c1c9aa1f4755146e9b0074267ea4af9bc08728bdc5adac21c38de89372df88e",
+  "n": 9298,
+  "m": 256
+ },
+ "isolet": {
+  "sha256": "f0a07c24c287543c1516adb7f24a7c350440d7319203879c6e77e6a1ecf1b758",
+  "n": 7797,
+  "m": 576
+ },
+ "gisette": {
+  "sha256": "3c5f8e3fbbe8be5b5d80b730f9656c04f3ca85c3fee94e697c43c5a0ccd60c47",
+  "n": 7000,
+  "m": 3538
+ },
+ "mammography": {
+  "sha256": "5760097ab3083a38811467b81233e0c014363d3ccde258adfcda2c66fb0b94ed",
+  "n": 11183,
+  "m": 6
+ },
+ "run-or-walk": {
+  "sha256": "2b1d2b5fc13599c2cc2229cde146b0b63bc84c18d17b5270b8f01bedd1f3cd3c",
+  "n": 88588,
+  "m": 6
+ },
+ "htru2": {
+  "sha256": "a172bb1436fa10d54c5a9b16a5cce5a49b23360de011b9e9ff403e748d6b9ebc",
+  "n": 17898,
+  "m": 8
+ },
+ "magic-telescope": {
+  "sha256": "0633a3f733ff1690d4fe561cd57beb67e19e94551768175b12649556c0e7ab50",
+  "n": 19020,
+  "m": 10
+ },
+ "fried": {
+  "sha256": "688bb5eedb681ebcc58fd7e2c01b01a0f9f0cfd3ffa95c06f7bf9f48f5573746",
+  "n": 40768,
+  "m": 10
+ }
+}

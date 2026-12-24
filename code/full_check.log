@@ -1,0 +1,6 @@
+miniboone SCAN 54.78 -> 54.12 same True load 1.05 524 MB
+creditcard SHARED 3.04 -> 3.15 same True load 1.09 3433 MB
+hls4ml-jets SHARED 42.57 -> 43.28 same True load 1.23 3145 MB
+creditcard SCAN 5.94 -> 6.02 same True load 1.46 622 MB
+miniboone SHARED 4.54 -> 4.65 same True load 1.36 971 MB
+hls4ml-jets SHARED 42.57 -> 43.38 same True load 1.33 3121 MB

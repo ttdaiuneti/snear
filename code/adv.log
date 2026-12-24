@@ -1,0 +1,6 @@
+one-hot 600  n=604 all equal: True (4)  nodes 31, smallest leaf 37, largest 38
+one-hot 90   n=161 all equal: True (8)  nodes 3, smallest leaf 45, largest 46
+ties         n=900 all equal: True (8)  nodes 9, smallest leaf 38, largest 76
+duplicates   n=1200 all equal: True (8)  nodes 15, smallest leaf 49, largest 99
+constant     n=300 all equal: True (8)  nodes 1, smallest leaf 157, largest 157
+skewed       n=1500 all equal: True (8)  nodes 15, smallest leaf 45, largest 46

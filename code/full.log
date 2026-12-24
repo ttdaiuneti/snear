@@ -1,0 +1,13 @@
+creditcard (284807, 29)
+miniboone (130064, 50)
+hls4ml-jets (830000, 16)
+2026-12-24 08:58:17 creditcard SHARED ok 227845 3.04 s 28 steps 28 of 29 3422 MB load 2.16
+2026-12-24 08:58:26 miniboone SHARED ok 104051 4.54 s 17 steps 17 of 50 968 MB load 2.13
+2026-12-24 08:59:13 hls4ml-jets SHARED ok 664000 42.57 s 15 steps 15 of 16 3133 MB load 2.12
+2026-12-24 08:59:23 creditcard SCAN ok 227845 5.94 s 28 steps 28 of 29 619 MB load 2.24
+creditcard same reduct True same Q in 29 rows True speed-up  1.96
+2026-12-24 09:00:23 miniboone SCAN ok 104051 54.78 s 17 steps 17 of 50 523 MB load 2.21
+miniboone same reduct True same Q in 18 rows True speed-up  12.07
+2026-12-24 09:15:27 hls4ml-jets SCAN timeout 664000 900.00 s 1 steps 0 of 16 0 MB load 2.58
+hls4ml-jets same reduct - same Q in 2 rows True speed-up > 21.14
+finished

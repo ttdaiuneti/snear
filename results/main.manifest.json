@@ -1,0 +1,87 @@
+{
+ "code": "e738a3e1aaa480b9fb84a9d66f05a9003b4b22d50be45b6b03de95d349ffa2ef",
+ "files": {
+  "frs3.py": "a871a75122af830640c25ba45d9c5df706a61a7b21d0cebf6ff51c0fa0993b98",
+  "unit.py": "2bf3a34b633f81c5b46d60be0332c63db6aaa373861ebeb5c73dfae201a7618d",
+  "run.py": "399823bc8a2b71a154e66221ae801df97516aa5c0b707e399a93b5611c39473e",
+  "PLAN.md": "ef30b1245e9f48b3d25cb8664065cc866584bd7e4ad8002b11ef33c3a487c27a"
+ },
+ "data": {
+  "electrical-grid-stability": "edf930039783f40ad31604eb7be77b4f71060031441a159a802200cf3d4a3c0e",
+  "eeg-eye-state": "659d180bf03a0c7cf69f0a39e072ba614ad84bc4a969f265d08e0eff92f76c6d",
+  "house-16h": "9dc08ec7708435d953d46e88e269a0e9be1c6e26fb9c7c07f12f0a8abc1de5ac",
+  "internet-firewall": "67c8017f081a7a00c28809cdd49fd3625980c886c304126bb5ecbbe7d4b2e95e",
+  "creditcard": "db01ec3d6e4a337d0188802d35b8d6e3c71c61abb7b20718e95b396551efe0bb",
+  "gas-drift": "69a7fbc9438aadc85c6a6a8afecaa67dc48ee8f8bf45cd95a5099e25043b7e51",
+  "hls4ml-jets": "38e6966397ead00b097e53a150db15c09cb689caed6cc4d8a8c000fb0fbdd3a3",
+  "numerai28-6": "ce7a6c4377dc5a362c1ddfa58ee2950af70e9fc1ba5c6c341a4f1a05ad1013a9",
+  "miniboone": "a8f804cf2e68fd38bef44a8717f81827de514cd95347b032b0b7c6c53ccaea55",
+  "jannis": "639185e42f49c06fc331745cc677c72522155661026489feacd42aff4da441fb",
+  "vehicle-sensit": "af776f45f1fa826d3cfeb238fbf1d9a4684053b5f9b2fbad9727dcedefa66c50",
+  "scene": "bf8efb6d83e9817edcebe9b75ad8aa9b54dad50cf8268baca8cbd1d58e7dac57",
+  "madelon": "b6696cd6768d57f2da49df1e84846223fe1cf301d664b7751496e52284c66c35",
+  "usps": "e60dc8fd3267a4e2db2870946b78e3506ab13cdfe14746a3cb6777067f1d6cbf",
+  "isolet": "17fd39b1709c509c7e31cdf39775307fd541f267fc1a227f52932bf49ed170f4",
+  "gisette": "4728595a92281bfe078468303b62e7f2b7b83d0ab0b41d1392b4c7e834e83f29"
+ },
+ "block": "main",
+ "tables": [
+  "electrical-grid-stability",
+  "eeg-eye-state",
+  "house-16h",
+  "internet-firewall",
+  "creditcard",
+  "gas-drift",
+  "hls4ml-jets",
+  "numerai28-6",
+  "miniboone",
+  "jannis",
+  "vehicle-sensit",
+  "scene",
+  "madelon",
+  "usps",
+  "isolet",
+  "gisette"
+ ],
+ "folds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "sigma": "0.25",
+ "tnorm": "min",
+ "configs": [
+  [
+   "SHARED",
+   []
+  ],
+  [
+   "TREE",
+   []
+  ],
+  [
+   "SCAN",
+   []
+  ],
+  [
+   "PLAIN",
+   []
+  ]
+ ],
+ "fold1_only": [
+  "PLAIN"
+ ],
+ "limit": "900",
+ "python": "3.9.6",
+ "system": "macOS-26.6.2-arm64-arm-64bit",
+ "machine": "arm64",
+ "packages": {
+  "numpy": "2.0.2",
+  "scipy": "1.13.1",
+  "numba": "0.60.0",
+  "llvmlite": "0.43.0",
+  "scikit-learn": "1.6.1"
+ }
+}

@@ -1,0 +1,16 @@
+electrical-grid-stability SCAN 0.480 MAT 0.481 ratio 0.997 matrix from step 2 0.24 GB same load 1.23
+eeg-eye-state SCAN 0.849 MAT 0.633 ratio 1.342 matrix from step 2 0.57 GB same load 1.21
+house-16h SCAN 2.115 MAT 1.603 ratio 1.319 matrix from step 2 1.11 GB same load 1.19
+internet-firewall SCAN 5.576 MAT 9.048 ratio 0.616 matrix from step 2 11.71 GB same load 1.16
+creditcard SCAN 1.066 MAT 0.890 ratio 1.197 matrix from step 2 0.18 GB same load 1.15
+gas-drift SCAN 8.128 MAT 6.255 ratio 1.300 matrix from step 2 0.81 GB same load 1.27
+hls4ml-jets SCAN 68.273 MAT 70.532 ratio 0.968 matrix from step 13 12.49 GB same load 1.06
+numerai28-6 SCAN 76.708 MAT 77.553 ratio 0.989 matrix from step 15 14.22 GB same load 1.32
+miniboone SCAN 32.940 MAT 33.711 ratio 0.977 matrix from step 7 14.66 GB same load 1.10
+jannis SCAN 151.419 MAT 174.939 ratio 0.866 matrix from step 17 14.85 GB same load 1.23
+vehicle-sensit SCAN 251.149 MAT 218.341 ratio 1.150 matrix from step 16 15.19 GB same load 1.02
+scene SCAN 0.493 MAT 0.363 ratio 1.356 matrix from step 2 0.01 GB same load 1.02
+madelon SCAN 1.618 MAT 1.122 ratio 1.443 matrix from step 2 0.02 GB same load 1.02
+usps SCAN 10.472 MAT 8.952 ratio 1.170 matrix from step 2 0.39 GB same load 1.01
+isolet SCAN 18.696 MAT 18.693 ratio 1.000 matrix from step 2 0.30 GB same load 1.00
+gisette SCAN 62.894 MAT 50.724 ratio 1.240 matrix from step 2 0.12 GB same load 1.20
