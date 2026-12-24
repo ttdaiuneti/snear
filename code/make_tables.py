@@ -283,20 +283,45 @@ MAC.update({k: f"{gm([sp[d][q][1] for d in big]):.1f}" for k, q in (("scSmall", 
 fc = lambda d, v, t=4: sorted((r["value"], 100 * r["share"]) for r in FC if r["dataset"] == d and r["vary"] == v and r["t"] == t); full = lambda d: fc(d, "candidates")[-1][1]
 MAC.update(fcJanSmall=f"{fc('jannis', 'objects')[0][1]:.0f}", fcJanFull=f"{full('jannis'):.0f}", fcGisOne=f"{fc('gisette', 'candidates')[0][1]:.0f}", fcGisAll=f"{full('gisette'):.0f}", fcVehOne=f"{fc('vehicle-sensit', 'candidates')[0][1]:.1f}", fcVehAll=f"{full('vehicle-sensit'):.0f}")
 SY = {"hls4ml-jets": "cBound,mark=*", "numerai28-6": "cEngine,mark=square*", "miniboone": "cMuted,mark=triangle*", "jannis": "cBound,mark=o,densely dashed", "vehicle-sensit": "cEngine,mark=square,densely dashed", "gas-drift": "cMuted,mark=triangle*", "usps": "black,mark=diamond*", "gisette": "black,mark=x", "isolet": "cMuted,mark=+,densely dashed"}
-line = lambda d, pts: rf"\addplot[{SY[d]},mark size=1.6pt,mark options={{solid}},thick] coordinates {{" + " ".join(f"({a:.0f},{b:.4g})" for a, b in pts) + rf"}};\addlegendentry{{{nm(d)}}}"; A_ = [r"\nextgroupplot[xmode=log,xlabel={Objects},ylabel={Speed-up over FA-FPR$^{+}$},ymin=0,ymax=30,title={(a)}]"] + [line(d, [sp[d][q] for q in (5000, 10000, 20000, 40000, "full")]) for d in big]
+line = lambda d, pts: rf"\addplot[{SY[d]},mark size=1.6pt,mark options={{solid}},thick] coordinates {{" + " ".join(f"({a:.0f},{b:.4g})" for a, b in pts) + rf"}};\addlegendentry{{{nm(d)}}}"
 n_ = lambda d: G[d, 1, "SHARED"]["n_train"]
-A_ += [r"\nextgroupplot[xmode=log,xlabel={Objects},ylabel={Pairs read (\%)},ymin=0,title={(b)}]"] + [line(d, fc(d, "objects") + [(n_(d), full(d))]) for d in ("jannis", "vehicle-sensit", "gas-drift", "usps")]
-A_ += [r"\nextgroupplot[xmode=log,xlabel={Candidate attributes},ylabel={Pairs read (\%)},ymin=0,title={(c)},ymax=110,legend pos=north west,legend columns=2]"] + [line(d, fc(d, "candidates")) for d in ("gisette", "isolet", "usps", "vehicle-sensit")]
+A_ = [r"\nextgroupplot[xmode=log,xlabel={Objects},ylabel={Pairs read (\%)},ymin=0,title={(a)}]"] + [line(d, fc(d, "objects") + [(n_(d), full(d))]) for d in ("jannis", "vehicle-sensit", "gas-drift", "usps")]
+A_ += [r"\nextgroupplot[xmode=log,xlabel={Candidate attributes},ylabel={Pairs read (\%)},ymin=0,title={(b)},ymax=110,legend pos=north west,legend columns=2]"] + [line(d, fc(d, "candidates")) for d in ("gisette", "isolet", "usps", "vehicle-sensit")]
 write("fig_factors.tex", r"""\begin{figure}[pos=!htbp]
 \centering
 \begin{tikzpicture}
-\begin{groupplot}[group style={group size=3 by 1,horizontal sep=1.3cm},width=0.35\textwidth,height=5cm,title style={font=\footnotesize,yshift=-1ex},label style={font=\footnotesize},
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.6cm},width=0.48\textwidth,height=5cm,title style={font=\footnotesize,yshift=-1ex},label style={font=\footnotesize},
 tick label style={font=\scriptsize},legend style={font=\scriptsize,draw=none,fill=none,cells={anchor=west}},legend image post style={xscale=0.65},legend pos=north east]
-""" + "\n".join(A_).replace("title={(a)}]", "title={(a)},legend pos=north west]") + r"""
+""" + "\n".join(A_) + r"""
 \end{groupplot}
 \end{tikzpicture}
-\caption{Effect of the table size. (a) Speed-up for random subsets of the objects of five tables. (b), (c) Share of the pairs read by the shared search with four selected attributes, for random subsets of the objects and of the candidates.}
+\caption{Share of the pairs read by the shared search with four selected attributes, for random subsets (a) of the objects and (b) of the candidates.}
 \label{fig:factors}
+\end{figure}
+""")
+# ---------- figure: time against the number of objects, the eleven large tables and their speed-ups
+NS = collections.defaultdict(lambda: collections.defaultdict(list))
+for r in load("scale") + load("scale2"): NS[r["dataset"]]["full" if r["full"] else round(r["n"], -2)].append((r["n"], r["shared"], r["scan"]))
+assert set(NS) == set(LARGE) and len(NS) == 11; order = sorted(NS, key=lambda d: NS[d]["full"][0][0]); ZP = []; ZS = []
+for i, d in enumerate(order):
+    pts = sorted((mean([x[0] for x in v]), mean([x[1] for x in v]), mean([x[2] for x in v]), gm([x[2] / x[1] for x in v])) for v in NS[d].values())
+    opt = (",legend to name=leg:size,legend columns=2" if i == 0 else "") + (",ylabel={Time (s)}" if i % 4 == 0 else "") + (r",xlabel={Objects ($\times 10^3$)}" if i >= 8 else "")
+    ZP.append(rf"\nextgroupplot[title={{{nm(d)}}}{opt}]")
+    for col, sty, lab in ((1, "cBound,mark=*", "SNEAR"), (2, "cEngine,mark=square*,densely dashed", "FA-FPR$^{+}$")):
+        ZP.append(rf"\addplot[{sty},mark size=1.2pt,mark options={{solid}},thick] coordinates {{" + " ".join(f"({q[0] / 1000:.4g},{q[col]:.4g})" for q in pts) + "};" + (rf"\addlegendentry{{{lab}}}" if i == 0 else ""))
+    ZS.append(r"\addplot[black!60,mark=*,mark size=0.8pt] coordinates {" + " ".join(f"({q[0]:.0f},{q[3]:.4g})" for q in pts) + "};")
+write("fig_size.tex", r"""\begin{figure}[pos=!htbp]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=4 by 3,horizontal sep=0.85cm,vertical sep=1.05cm},width=0.27\textwidth,height=3.9cm,xmin=0,ymin=0,scaled y ticks=false,
+title style={font=\footnotesize,yshift=-1ex},label style={font=\footnotesize},tick label style={font=\scriptsize},legend style={font=\footnotesize,draw=none,/tikz/every even column/.append style={column sep=6pt}}]
+""" + "\n".join(ZP + [r"\nextgroupplot[title={Speed-up, all 11},xmode=log,xmin=2000,xmax=100000,xlabel={Objects}]"] + ZS) + r"""
+\end{groupplot}
+\end{tikzpicture}
+
+{\hypersetup{linkcolor=black}\ref{leg:size}}
+\caption{Running time on random subsets of the training objects (mean of the draws) and on the full training part. Last panel: speed-up over FA-FPR$^{+}$, one line for each table.}
+\label{fig:size}
 \end{figure}
 """)
 # ---------- the five tables with 6 to 10 attributes used to choose the parameters (small.py)
