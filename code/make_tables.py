@@ -330,7 +330,7 @@ title style={font=\footnotesize,yshift=-1ex},label style={font=\footnotesize},ti
 # ---------- the five tables with 6 to 10 attributes used to choose the parameters (small.py)
 SM = collections.defaultdict(dict)
 for r in load("small"): assert r["status"] == "ok"; SM[r["dataset"], r["fold"]][r["method"]] = r
-SN = sorted({d for d, _ in SM}); assert len(SN) == 5 and sum(map(len, SM.values())) == 80 and all(len({tuple(r["R"]) for r in v.values()}) == 1 for v in SM.values())
+SN = sorted({d for d, _ in SM}); ALL21 = list(S.values()) + [mean([SM[d, f]["SCAN"]["time"] for f in range(1, 6)]) / mean([SM[d, f]["SHARED"]["time"] for f in range(1, 6)]) for d in SN]; assert len(ALL21) == 21; MAC["resAllTables"] = f"{gm(ALL21):.1f}"; assert len(SN) == 5 and sum(map(len, SM.values())) == 80 and all(len({tuple(r["R"]) for r in v.values()}) == 1 for v in SM.values())
 sq = {m: {d: [SM[d, f][m]["time"] / SM[d, f]["SHARED"]["time"] for f in range(1, 6)] for d in SN} for m in ("SCAN", "TREE")}; assert min(min(v) for v in sq["SCAN"].values()) > 1
 sg = {m: {d: gm(v) for d, v in q_.items()} for m, q_ in sq.items()}; assert [d for d in SN if sg["TREE"][d] < 1] == ["run-or-walk"] and SM["run-or-walk", 1]["SCAN"]["d"] == 6
 MAC.update(smlMin=f"{min(sg['SCAN'].values()):.1f}", smlMax=f"{max(sg['SCAN'].values()):.1f}", smlKds=f"{sg['TREE']['run-or-walk']:.2f}", smlKdsName="run-or-walk"); print("small", sg)
