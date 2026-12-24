@@ -306,21 +306,24 @@ assert set(NS) == set(LARGE) and len(NS) == 11; order = sorted(NS, key=lambda d:
 for i, d in enumerate(order):
     pts = sorted((mean([x[0] for x in v]), mean([x[1] for x in v]), mean([x[2] for x in v]), gm([x[2] / x[1] for x in v])) for v in NS[d].values())
     opt = (",legend to name=leg:size,legend columns=2" if i == 0 else "") + (",ylabel={Time (s)}" if i % 4 == 0 else "") + (r",xlabel={Objects ($\times 10^3$)}" if i >= 8 else "")
-    ZP.append(rf"\nextgroupplot[title={{{nm(d)}}}{opt}]")
+    ZP.append(rf"\nextgroupplot[title={{({i + 1}) {nm(d)}}}{opt}]")
     for col, sty, lab in ((1, "cBound,mark=*", "SNEAR"), (2, "cEngine,mark=square*,densely dashed", "FA-FPR$^{+}$")):
         ZP.append(rf"\addplot[{sty},mark size=1.2pt,mark options={{solid}},thick] coordinates {{" + " ".join(f"({q[0] / 1000:.4g},{q[col]:.4g})" for q in pts) + "};" + (rf"\addlegendentry{{{lab}}}" if i == 0 else ""))
-    ZS.append(r"\addplot[black!60,mark=*,mark size=0.8pt] coordinates {" + " ".join(f"({q[0]:.0f},{q[3]:.4g})" for q in pts) + "};")
+    at5 = [gm([x[2] / x[1] for x in v]) for k, v in NS[d].items() if k == 5000]; end = gm([x[2] / x[1] for x in NS[d]["full"]]); assert len(at5) == 1 and end > at5[0], d; ZS.append((i + 1, at5[0], end))
 write("fig_size.tex", r"""\begin{figure}[pos=!htbp]
 \centering
 \begin{tikzpicture}
 \begin{groupplot}[group style={group size=4 by 3,horizontal sep=0.85cm,vertical sep=1.05cm},width=0.27\textwidth,height=3.9cm,xmin=0,ymin=0,scaled y ticks=false,
 title style={font=\footnotesize,yshift=-1ex},label style={font=\footnotesize},tick label style={font=\scriptsize},legend style={font=\footnotesize,draw=none,/tikz/every even column/.append style={column sep=6pt}}]
-""" + "\n".join(ZP + [r"\nextgroupplot[title={Speed-up, all 11},xmode=log,xmin=2000,xmax=100000,xlabel={Objects}]"] + ZS) + r"""
+""" + "\n".join(ZP + [r"\nextgroupplot[title={Speed-up of the 11 tables},xmin=0.4,xmax=11.6,ymax=27,xtick={1,...,11},xticklabel style={font=\tiny},xlabel={Table},legend pos=north west,legend style={font=\tiny,draw=none,fill=none,cells={anchor=west}}]"]
+                + [rf"\addplot[black!45,thick,forget plot] coordinates {{({k},{a5_:.4g}) ({k},{aF_:.4g})}};" for k, a5_, aF_ in ZS]
+                + [r"\addplot[only marks,mark=o,mark size=1.5pt] coordinates {" + " ".join(f"({k},{a5_:.4g})" for k, a5_, _ in ZS) + r"};\addlegendentry{5000 objects}",
+                   r"\addplot[only marks,mark=*,mark size=1.5pt] coordinates {" + " ".join(f"({k},{aF_:.4g})" for k, _, aF_ in ZS) + r"};\addlegendentry{all objects}"]) + r"""
 \end{groupplot}
 \end{tikzpicture}
 
 {\hypersetup{linkcolor=black}\ref{leg:size}}
-\caption{Running time on random subsets of the training objects (mean of the draws) and on the full training part. Last panel: speed-up over FA-FPR$^{+}$, one line for each table.}
+\caption{Running time on random subsets of the training objects (mean of the draws) and on the full training part. Last panel: speed-up over FA-FPR$^{+}$ with 5000 objects and with all objects, for the tables as numbered.}
 \label{fig:size}
 \end{figure}
 """)
