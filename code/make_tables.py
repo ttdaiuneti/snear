@@ -67,12 +67,12 @@ for i, d in enumerate(D):
     a = [G[d, f, "SHARED"]["time"] for f in F]; b = [G[d, f, "SCAN"]["time"] for f in F]; p = G[d, 1, "PLAIN"]; k = [len(G[d, f, "SHARED"]["R"]) for f in F]; gb = [G[d, 1, m]["maxrss_mb"] * GB for m in ("SHARED", "SCAN", "PLAIN")]
     rows.append(f"{nm(d)} & {num(G[d, 1, 'SHARED']['n_train'])} & {num(G[d, 1, 'SHARED']['d'])} & {mean(k):.1f} & {pm(a)} & {pm(b)} & {'$>$900' if late(d, 'PLAIN') else t_(p['time'])} & {r_(S[d])} & {r_(MR[d])} & {r_(Q[d], late(d, 'PLAIN'))} & " + " & ".join(f"{x:.1f}" for x in gb) + r" \\")
     if i == 10: rows.append(r"\midrule")
-write("tab_time.tex", r"""\begin{table*}[!t]
+write("tab_time.tex", r"""\begin{table}[pos=!htbp]
 \centering
 \caption{Running times in seconds (mean $\pm$ standard deviation over five folds; FA-FPR: first fold), speed-ups of SNEAR, and peak memory on the first fold. $n$: objects of the
 training part; $|R|$: mean size of the reduct; matrix: FA-FPR$^{+}$ with stored similarities (first fold).}
 \label{tab:time}
-{\footnotesize\setlength{\tabcolsep}{3pt}
+{\footnotesize\setlength{\tabcolsep}{2.1pt}
 \begin{tabular}{@{}lrrrrrrrrrrrr@{}}
 \toprule
  & & & & \multicolumn{3}{c}{Time (s)} & \multicolumn{3}{c}{Speed-up over} & \multicolumn{3}{c}{Memory (GB)} \\
@@ -82,7 +82,7 @@ Dataset & $n$ & $m$ & $|R|$ & SNEAR & FA-FPR$^{+}$ & FA-FPR & FA-FPR$^{+}$ & mat
 """ + "\n".join(rows) + "\n\\midrule\nGeometric mean & & & & & & & " + f"{r_(gm(S.values()))} & {r_(gm(MR.values()))} & {r_(gm(Q.values()), True)}" + r""" & & & \\
 \bottomrule
 \end{tabular}}
-\end{table*}
+\end{table}
 """)
 fold = [gm([G[d, f, "SCAN"]["time"] / G[d, f, "SHARED"]["time"] for d in D]) for f in F]; wins = sum(G[d, f, "SCAN"]["time"] > G[d, f, "SHARED"]["time"] for d in D for f in F)
 MAC.update(resRuns=nrun, resSpeed=f"{gm(S.values()):.1f}", resSpeedMin=f"{min(S.values()):.2f}", resSpeedMax=f"{max(S.values()):.1f}", resSpeedMinName=nm(min(S, key=S.get)), resSpeedMaxName=nm(max(S, key=S.get)), resWins=wins, resFoldMin=f"{min(fold):.2f}", resFoldMax=f"{max(fold):.2f}",
@@ -105,7 +105,7 @@ K0, C0, KC = (("keep", 0),), (("cost", 1e18),), (("cost", 1e18), ("keep", 0)); p
 for i, d in enumerate(D):
     rows.append(f"{nm(d)} & {'--' if d not in share else f'{share[d]:.1f}'} & {r_(T[d], late(d, 'TREE'))} & " + " & ".join(r_(par[k][d]) for k in (K0, C0, KC)) + r" \\")
     if i == 10: rows.append(r"\midrule")
-write("tab_parts.tex", r"""\begin{table}[pos=!t]
+write("tab_parts.tex", r"""\begin{table}[pos=!htbp]
 \centering
 \caption{Pairs read by the shared search in percent of the pairs that a scan compares, and time of four variants divided by the time of SNEAR (KD-Sep: five folds; other columns: first fold).}
 \label{tab:parts}
@@ -137,7 +137,7 @@ for o, v in E.items():
     if (k, x) == ("cost", 350.0): MAC["sensCostGisette"] = f"{q['gisette']:.1f}"
 MAC.update(repMax=f"{100 * max(rep) - 100:.0f}", repSecond=f"{100 * sorted(rep)[-2] - 100:.0f}", repMaxName=nm(D[rep.index(max(rep))]))
 sm = [gm([v[d] / base[d] for d in D]) for o, v in E.items() if o]; MAC.update(sensMeanMin=f"{min(sm):.2f}", sensMeanMax=f"{max(sm):.2f}")
-write("tab_params.tex", r"""\begin{table}[pos=!t]
+write("tab_params.tex", r"""\begin{table}[pos=!htbp]
 \centering
 \caption{Time with one parameter changed, divided by the time with $\lambda=64$, $\kappa=64$ and $c=1400$ (first fold, $16$ tables).}
 \label{tab:params}
@@ -160,7 +160,7 @@ for d in LARGE:
         a, s, t = (W[b][d, m] for m in ("SHARED", "SCAN", "TREE")); assert a["status"] == s["status"] == "ok"; Z[b][d] = s["time"] / a["time"]; Y[b][d] = min(LIMIT, t["time"]) / a["time"]
         c += [str(len(a["R"])), t_(a["time"]), t_(s["time"]), r_(Z[b][d]), r_(Y[b][d], t["status"] != "ok")]
     rows.append(" & ".join(c) + r" \\")
-write("tab_settings.tex", r"""\begin{table*}[!t]
+write("tab_settings.tex", r"""\begin{table}[pos=!htbp]
 \centering
 \caption{Two further settings on the tables with at least $10^4$ objects (first fold): times in seconds and speed-ups of SNEAR.}
 \label{tab:settings}
@@ -176,7 +176,7 @@ Dataset & $m$ & $|R|$ & SNEAR & FA-FPR$^{+}$ & FA-FPR$^{+}$ & KD-Sep & $|R|$ & S
 """ + "\n".join(rows) + "\n\\midrule\nGeometric mean & & & & & " + f"{r_(gm(Z['std'].values()))} & {r_(gm(Y['std'].values()), True)} & & & & {r_(gm(Z['luk'].values()))} & {r_(gm(Y['luk'].values()), True)}" + r""" \\
 \bottomrule
 \end{tabular}}
-\end{table*}
+\end{table}
 """)
 for b, k in (("std", "setStd"), ("luk", "setLuk")):
     lo, hi = min(Z[b], key=Z[b].get), max(Z[b], key=Z[b].get); MAC.update({k: f"{gm(Z[b].values()):.1f}", k + "Min": f"{Z[b][lo]:.2f}", k + "MinName": nm(lo), k + "Max": f"{Z[b][hi]:.1f}", k + "MaxName": nm(hi), k + "All": sum(len(W[b][d, "SHARED"]["R"]) == W[b][d, "SHARED"]["d"] for d in LARGE), k + "KdsMin": f"{min(Y[b].values()):.2f}"})
@@ -193,7 +193,7 @@ for i, d in enumerate(D):
     for a, x in A.items(): V[a][d] = gm([step(G[d, f, "SCAN"], x)[1] / step(G[d, f, "SHARED"], x)[1] for f in F]); N[a][d] = mean([step(G[d, f, "SHARED"], x)[0] for f in F])
     rows.append(f"{nm(d)} & {num(G[d, 1, 'SHARED']['d'])} & " + " & ".join(f"{N[a][d]:.1f}" for a in A) + " & " + " & ".join(r_(V[a][d]) for a in A) + r" \\")
     if i == 10: rows.append(r"\midrule")
-write("tab_alpha.tex", r"""\begin{table}[pos=!t]
+write("tab_alpha.tex", r"""\begin{table}[pos=!htbp]
 \centering
 \caption{Mean number of selected attributes and speed-up of SNEAR over FA-FPR$^{+}$ for three degrees $\alpha$ (five folds).}
 \label{tab:alpha}
@@ -221,7 +221,7 @@ for name, i, lab_, cap in (("tab_accuracy.tex", 1, "tab:accuracy", "Test accurac
         rows.append(nm(d) + " & " + " & ".join(f"{100 * mean(ds_(d, c, a, i)):.1f} $\\pm$ {100 * sd(ds_(d, c, a, i)):.1f}" for c in ("3-NN", "CART") for a in AL) + r" \\")
         if j == 10: rows.append(r"\midrule")
     av = lambda c, a, S_: f"{100 * mean([mean(ds_(d, c, a, i)) for d in S_]):.1f}"
-    write(name, r"""\begin{table*}[!t]
+    write(name, r"""\begin{table}[pos=!htbp]
 \centering
 \caption{""" + cap + r""" of two classifiers on the attributes selected for three degrees $\alpha$ and on all $m$ attributes (mean $\pm$ standard deviation over five folds). The values are the same for every method of Table~\ref{tab:time}.}
 \label{""" + lab_ + r"""}
@@ -235,7 +235,7 @@ Dataset & $\alpha=0.95$ & $\alpha=0.99$ & $\alpha=1$ & all & $\alpha=0.95$ & $\a
 """ + "\n".join(rows) + "\n\\midrule\nMean & " + " & ".join(av(c, a, D) for c in ("3-NN", "CART") for a in AL) + r""" \\
 \bottomrule
 \end{tabular}}
-\end{table*}
+\end{table}
 """)
 cm = 100 * mean([r["majority"] for r in ACC if r["dataset"] == "creditcard"]); MAC.update(credMajor=f"{cm:.1f}", credMinor=f"{100 - cm:.1f}", isoSize=f"{mean(ds_('isolet', '3-NN', '0.95', 3)):.0f}"); mt_ = {d: mean([G[d, f, "SHARED"]["time"] for f in F]) for d in D}; MAC["resMaxTimeName"] = nm(max(mt_, key=mt_.get)); MAC["baccCredit"] = f"{-100 * df('creditcard', '3-NN', '0.95', 2):.1f}"; assert df('creditcard', '3-NN', '0.95') > -0.001 and abs(mean(ds_('isolet', '3-NN', '0.95', 3)) - 17) < 0.5 and sum(df(d, c, '0.95') < -0.01 for c in ('3-NN',) for d in MANY) == sum(df(d, 'CART', '0.95') < -0.01 for d in MANY) == 4 and min(LARGE, key=lambda d: df(d, '3-NN', '0.95')) == 'jannis'
 for c, k in (("3-NN", "Nn"), ("CART", "Ct")):
@@ -249,7 +249,7 @@ for i, d in enumerate(PAN):
     s.append(rf"\nextgroupplot[title={{{nm(d)}}}" + (r",ylabel={Time (s)}" if i == 0 else "") + (r",legend to name=leg:curve,legend columns=4" if i == 0 else "") + "]")
     for m, l, o in ST:
         t = G[d, 1, m]["trace"]; c = [(0, t[0][3])] + [(j + 1, x[3]) for j, x in enumerate([x for x in t if x[0] == "step"])] if t else []; s.append(rf"\addplot[{o}] coordinates {{" + " ".join(f"({a},{b:.4g})" for a, b in c) + "};" + (rf"\addlegendentry{{{l}}}" if i == 0 else ""))
-write("fig_curve.tex", r"""\begin{figure*}[!t]
+write("fig_curve.tex", r"""\begin{figure}[pos=!htbp]
 \centering
 \begin{tikzpicture}
 \begin{groupplot}[group style={group size=4 by 1,horizontal sep=0.9cm},width=0.27\textwidth,height=4.3cm,ymode=log,xlabel={Selected attributes},xmin=0,
@@ -261,7 +261,7 @@ title style={font=\footnotesize,yshift=-1ex},label style={font=\footnotesize},ti
 {\hypersetup{linkcolor=black}\ref{leg:curve}}
 \caption{Time elapsed until each attribute is selected (first fold, log scale). The value at $0$ is the time for $Q(\C)$. A curve that ends early belongs to a run that reached the limit of $900$\,s.}
 \label{fig:curve}
-\end{figure*}
+\end{figure}
 """)
 q = {d: MT[d][0] / MT[d][1] for d in D}
 MAC.update(matMean=f"{gm(q.values()):.2f}", matMax=f"{max(q.values()):.2f}", matMaxName=nm(max(q, key=q.get)), matFaster=sum(x > 1.01 for x in q.values()), matSpeed=f"{gm(MR.values()):.1f}", matSpeedMin=f"{min(MR.values()):.2f}", matSpeedMinName=nm(min(MR, key=MR.get)), matWins=sum(x > 1 for x in MR.values()), bestSpeed=f"{gm(BEST.values()):.1f}", bestLarge=f"{gm([BEST[d] for d in LARGE]):.1f}", bestWins=sum(x > 1 for x in BEST.values()), bestLargeMin=f"{min(BEST[d] for d in LARGE):.2f}", bestLargeMinName=nm(min(LARGE, key=BEST.get)))
@@ -286,18 +286,18 @@ SY = {"hls4ml-jets": "cBound,mark=*", "numerai28-6": "cEngine,mark=square*", "mi
 line = lambda d, pts: rf"\addplot[{SY[d]},mark size=1.6pt,mark options={{solid}},thick] coordinates {{" + " ".join(f"({a:.0f},{b:.4g})" for a, b in pts) + rf"}};\addlegendentry{{{nm(d)}}}"; A_ = [r"\nextgroupplot[xmode=log,xlabel={Objects},ylabel={Speed-up over FA-FPR$^{+}$},ymin=0,ymax=30,title={(a)}]"] + [line(d, [sp[d][q] for q in (5000, 10000, 20000, 40000, "full")]) for d in big]
 n_ = lambda d: G[d, 1, "SHARED"]["n_train"]
 A_ += [r"\nextgroupplot[xmode=log,xlabel={Objects},ylabel={Pairs read (\%)},ymin=0,title={(b)}]"] + [line(d, fc(d, "objects") + [(n_(d), full(d))]) for d in ("jannis", "vehicle-sensit", "gas-drift", "usps")]
-A_ += [r"\nextgroupplot[xmode=log,xlabel={Candidate attributes},ylabel={Pairs read (\%)},ymin=0,title={(c)},ymax=100,legend pos=north west,legend columns=2]"] + [line(d, fc(d, "candidates")) for d in ("gisette", "isolet", "usps", "vehicle-sensit")]
-write("fig_factors.tex", r"""\begin{figure*}[!t]
+A_ += [r"\nextgroupplot[xmode=log,xlabel={Candidate attributes},ylabel={Pairs read (\%)},ymin=0,title={(c)},ymax=110,legend pos=north west,legend columns=2]"] + [line(d, fc(d, "candidates")) for d in ("gisette", "isolet", "usps", "vehicle-sensit")]
+write("fig_factors.tex", r"""\begin{figure}[pos=!htbp]
 \centering
 \begin{tikzpicture}
-\begin{groupplot}[group style={group size=3 by 1,horizontal sep=1.45cm},width=0.335\textwidth,height=5cm,title style={font=\footnotesize,yshift=-1ex},label style={font=\footnotesize},
-tick label style={font=\scriptsize},legend style={font=\scriptsize,draw=none,fill=none,cells={anchor=west}},legend pos=north east]
+\begin{groupplot}[group style={group size=3 by 1,horizontal sep=1.3cm},width=0.35\textwidth,height=5cm,title style={font=\footnotesize,yshift=-1ex},label style={font=\footnotesize},
+tick label style={font=\scriptsize},legend style={font=\scriptsize,draw=none,fill=none,cells={anchor=west}},legend image post style={xscale=0.65},legend pos=north east]
 """ + "\n".join(A_).replace("title={(a)}]", "title={(a)},legend pos=north west]") + r"""
 \end{groupplot}
 \end{tikzpicture}
 \caption{Effect of the table size. (a) Speed-up for random subsets of the objects of five tables. (b), (c) Share of the pairs read by the shared search with four selected attributes, for random subsets of the objects and of the candidates.}
 \label{fig:factors}
-\end{figure*}
+\end{figure}
 """)
 # ---------- the five tables with 6 to 10 attributes used to choose the parameters (small.py)
 SM = collections.defaultdict(dict)
@@ -311,7 +311,7 @@ rows = []
 for d in DEV:
     t = {m: [SM[d, f][m]["time"] for f in range(1, 6)] for m in ("SHARED", "SCAN", "TREE")}; p = SM[d, 1]["PLAIN"]["time"]; q3 = lambda v: 3 if v < 1 else 2; c = lambda v: f"{mean(v):.{q3(mean(v))}f} $\\pm$ {sd(v):.{q3(mean(v))}f}"; r1 = SM[d, 1]["SHARED"]
     rows.append(f"{d} ({DEV[d]}) & {num(r1['n_train'])} & {r1['d']} & {c(t['SHARED'])} & {c(t['SCAN'])} & {p:.{q3(p)}f} & {c(t['TREE'])} & {sg['SCAN'][d]:.2f} & {p / r1['time']:.1f} & {sg['TREE'][d]:.2f} \\\\")
-write("tab_dev.tex", r"""\begin{table*}[!t]
+write("tab_dev.tex", r"""\begin{table}[pos=!htbp]
 \centering
 \caption{Results on the five development tables with six to ten attributes: times in seconds (mean $\pm$ standard deviation over five folds; FA-FPR: first fold) and speed-ups of SNEAR. $n$: objects of the training part.}
 \label{tab:dev}
@@ -325,7 +325,7 @@ Dataset (ID) & $n$ & $m$ & SNEAR & FA-FPR$^{+}$ & FA-FPR & KD-Sep & FA-FPR$^{+}$
 """ + "\n".join(rows) + r"""
 \bottomrule
 \end{tabular}}
-\end{table*}
+\end{table}
 """)
 # ---------- the three sampled tables at full size (full.py)
 FU = {(r["dataset"], r["method"]): r for r in load("full")}; fq = lambda r: [(z[1], z[2]) for z in r["trace"]]; f3 = ("miniboone", "creditcard", "hls4ml-jets"); assert len(FU) == 6 and all(FU[d, "SHARED"]["status"] == "ok" for d in f3)
