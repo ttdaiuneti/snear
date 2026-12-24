@@ -223,7 +223,7 @@ for name, i, lab_, cap in (("tab_accuracy.tex", 1, "tab:accuracy", "Test accurac
     av = lambda c, a, S_: f"{100 * mean([mean(ds_(d, c, a, i)) for d in S_]):.1f}"
     write(name, r"""\begin{table}[pos=!htbp]
 \centering
-\caption{""" + cap + r""" of two classifiers on the attributes selected for three degrees $\alpha$ and on all $m$ attributes (mean $\pm$ standard deviation over five folds). The values are the same for every method of Table~\ref{tab:time}.}
+\caption{""" + cap + r""" with the attributes selected for three degrees $\alpha$ and with all $m$ attributes (mean $\pm$ standard deviation, five folds). All methods of Table~\ref{tab:time} give these values.}
 \label{""" + lab_ + r"""}
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lcccccccc@{}}
@@ -259,7 +259,7 @@ title style={font=\footnotesize,yshift=-1ex},label style={font=\footnotesize},ti
 \end{tikzpicture}
 
 {\hypersetup{linkcolor=black}\ref{leg:curve}}
-\caption{Time elapsed until each attribute is selected (first fold, log scale). The value at $0$ is the time for $Q(\C)$. A curve that ends early belongs to a run that reached the limit of $900$\,s.}
+\caption{Time until each attribute is selected (first fold, log scale). The value at $0$ is the time for $Q(\C)$. A curve that ends early reached the $900$\,s limit.}
 \label{fig:curve}
 \end{figure}
 """)
@@ -323,7 +323,7 @@ title style={font=\footnotesize,yshift=-1ex},label style={font=\footnotesize},ti
 \end{tikzpicture}
 
 {\hypersetup{linkcolor=black}\ref{leg:size}}
-\caption{Running time on random subsets of the training objects (mean of the draws) and on the full training part. Last panel: speed-up over FA-FPR$^{+}$ with 5000 objects and with all objects, for the tables as numbered.}
+\caption{Running time on random subsets of the training objects and on the full training part. Last panel: speed-up with $5000$ and with all objects, tables as numbered.}
 \label{fig:size}
 \end{figure}
 """)
@@ -373,6 +373,9 @@ a5 = {**{d: sp[d][5000][1] for d in big}, **{d: S2[d][5000] for d in S2}}; aF = 
 slow = [r for r in load("scale2") + load("scale") if r["scan"] < r["shared"]]; assert {r["dataset"] for r in slow} == {"creditcard"} and max(r["n"] for r in slow) <= 10001 and max(r["scan"] for r in slow) < 0.05 and max(r["shared"] for r in slow) < 0.05
 MAC.update(scaSmall=f"{gm(a5.values()):.1f}", scaFull=f"{gm(aF.values()):.1f}", scaCredit=f"{min(r['scan'] / r['shared'] for r in slow):.2f}"); print("all eleven", a5, aF, "slower", len(slow)); print("scale2", {d: {k: round(v, 2) for k, v in g.items()} for d, g in S2.items()})
 chk = open(os.path.join(H, "check.log")).read().split("\n"); a, b = (next(l for l in chk if l.startswith(k)).split() for k in ("rational", "runs")); assert a[5] == "0" and b[6] == "0", (a, b); MAC.update(chkRational=a[3], chkRuns=num(int(b[1])))
+ra = open(os.path.join(H, "norounding_all.log")).read().strip().split("\n"); rr_ = [l.split() for l in ra if not l.startswith("finished")]; other = [(l[0], l[1]) for l in rr_ if l[3] != "same"]
+assert len(rr_) == 102 and len({(l[0], l[1], l[2]) for l in rr_}) == 102 and sorted((l[0], l[1], l[2]) for l in rr_ if l[3] != "same") == [("main", "madelon", "1"), ("main", "madelon", "5")]
+assert all(open(os.path.join(H, n)).read().strip().endswith("tie True") for n in ("madelon_tie.log", "madelon_tie5.log")); MAC.update(rawRuns=len(rr_), rawRunsSame=len(rr_) - len(other))
 raw = open(os.path.join(H, "norounding.log")).read().strip().split("\n"); MAC["rawSame"] = sum(l.endswith("reduct True") for l in raw); assert len(raw) == 17 and [l.split()[0] for l in raw if l.endswith("reduct False")] == ["madelon"] and open(os.path.join(H, "madelon_tie.log")).read().strip().endswith("tie True")
 WORD = "zero one two three four five six seven eight nine".split()
 assert MAC["rndWins"] == 48 and MAC["accNnCLarge"] == 11 and MAC["resWins"] == 80  # sentences in 5.3 and 6.3 say "every"
