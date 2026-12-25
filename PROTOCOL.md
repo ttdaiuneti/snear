@@ -9,7 +9,7 @@
    with one search per candidate was faster than SNEAR on run-or-walk, which has six attributes. The results on the five development tables are in the appendix
    of the paper and in `results/small.jsonl`. They enter no mean.
 3. Code, parameters, tables and settings were fixed before the main measurements. The hashes are in `results/*.manifest.json`.
-4. The measurements in `pairs`, `factors`, `scale`, `scale2`, `repeat`, `full`, `norounding` and `nofilter` were added after the main measurements, to explain and to check their results.
+4. The measurements in `pairs`, `factors`, `scale`, `scale2`, `repeat`, `full`, `norounding`, `nofilter` and `prefix` were added after the main measurements, to explain and to check their results.
    `nofilter` runs the second group without the limit of 100 distinct values; there SNEAR is slower than FA-FPR+ on gisette with all 5000 attributes.
    All of them are reported.
 

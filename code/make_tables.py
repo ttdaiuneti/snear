@@ -237,6 +237,38 @@ Dataset & $\alpha=0.95$ & $\alpha=0.99$ & $\alpha=1$ & all & $\alpha=0.95$ & $\a
 \end{tabular}}
 \end{table}
 """)
+# prefix length chosen by validation inside the training part (prefix.py)
+PX = collections.defaultdict(list); px = load("prefix"); assert len(px) == 160
+for r in px:
+    assert r["R"] == G[r["dataset"], r["fold"], "SHARED"]["R"][:r["size"]] and r["size"] in r["lengths"]; b_ = max(r["valid"]); assert next(k for k, q in zip(r["lengths"], r["valid"]) if q >= b_ - math.sqrt(b_ * (1 - b_) / r["n_valid"])) == r["size"]
+    PX[r["dataset"], r["clf"]].append((r["fold"], r["acc"], r["bacc"], r["size"]))
+px_ = lambda d, c, i: [z[i] for z in sorted(PX[d, c])]; assert all(len(v) == 5 for v in PX.values()); rows = []; sg = lambda x: f"${x:+.1f}$" if abs(x) >= .05 else "$0.0$"
+gp = lambda d, c, a: 100 * (mean(px_(d, c, 1)) - mean(ds_(d, c, a, 1)))
+for j, d in enumerate(D):
+    rows.append(nm(d) + " & " + " & ".join(f"{mean(px_(d, c, 3)):.1f} & {100 * mean(px_(d, c, 1)):.1f} $\\pm$ {100 * sd(px_(d, c, 1)):.1f} & {sg(gp(d, c, '0.95'))} & {sg(gp(d, c, 'all'))}" for c in ("3-NN", "CART")) + r" \\")
+    if j == 10: rows.append(r"\midrule")
+write("tab_prefix.tex", r"""\begin{table}[pos=!htbp]
+\centering
+\caption{Prefix chosen by validation within the training part: number of attributes, test accuracy (\%, mean $\pm$ standard deviation, five folds) and its difference in percentage points from $\alpha=0.95$ and from all $m$ attributes.}
+\label{tab:prefix}
+{\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrcrrrcrr@{}}
+\toprule
+ & \multicolumn{4}{c}{3-NN} & \multicolumn{4}{c}{CART} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Dataset & Attr. & Accuracy & $0.95$ & all & Attr. & Accuracy & $0.95$ & all \\
+\midrule
+""" + "\n".join(rows) + "\n\\midrule\nMean & " + " & ".join(f"{mean([mean(px_(d, c, 3)) for d in D]):.1f} & {100 * mean([mean(px_(d, c, 1)) for d in D]):.1f} & {sg(mean([gp(d, c, '0.95') for d in D]))} & {sg(mean([gp(d, c, 'all') for d in D]))}" for c in ("3-NN", "CART")) + r""" \\
+\bottomrule
+\end{tabular}}
+\end{table}
+""")
+for c, k in (("3-NN", "Nn"), ("CART", "Ct")):
+    MAC.update({f"px{k}Size": f"{mean([mean(px_(d, c, 3)) for d in D]):.1f}", f"px{k}SizeA": f"{mean([mean(ds_(d, c, '0.95', 3)) for d in D]):.1f}", f"px{k}Acc": f"{100 * mean([mean(px_(d, c, 1)) for d in D]):.1f}", f"px{k}AccA": f"{100 * mean([mean(ds_(d, c, '0.95', 1)) for d in D]):.1f}",
+                f"px{k}Near": sum(gp(d, c, "all") >= -1 for d in D), f"px{k}Rest": f"{mean([gp(d, c, '0.95') for d in D if d != 'madelon']):.1f}", f"px{k}Mad": f"{gp('madelon', c, '0.95'):.0f}"})
+assert MAC["pxNnSize"] == MAC["pxNnSizeA"] and max(D, key=lambda d: gp(d, "3-NN", "0.95")) == "madelon" and min(gp(d, "3-NN", "0.95") for d in D) > -.5 and px_("madelon", "3-NN", 3) == [5] * 5
+assert all(gp(d, "3-NN", "all") < -1 for d in ("isolet", "usps")) and all(mean(px_(d, "3-NN", 3)) > .6 * mean(ds_(d, "3-NN", "1.0", 3)) for d in ("isolet", "usps"))
+print("prefix", {k: v for k, v in MAC.items() if k.startswith("px")})
 cm = 100 * mean([r["majority"] for r in ACC if r["dataset"] == "creditcard"]); MAC.update(credMajor=f"{cm:.1f}", credMinor=f"{100 - cm:.1f}", isoSize=f"{mean(ds_('isolet', '3-NN', '0.95', 3)):.0f}"); mt_ = {d: mean([G[d, f, "SHARED"]["time"] for f in F]) for d in D}; MAC["resMaxTimeName"] = nm(max(mt_, key=mt_.get)); MAC["baccCredit"] = f"{-100 * df('creditcard', '3-NN', '0.95', 2):.1f}"; assert df('creditcard', '3-NN', '0.95') > -0.001 and abs(mean(ds_('isolet', '3-NN', '0.95', 3)) - 17) < 0.5 and sum(df(d, c, '0.95') < -0.01 for c in ('3-NN',) for d in MANY) == sum(df(d, 'CART', '0.95') < -0.01 for d in MANY) == 4 and min(LARGE, key=lambda d: df(d, '3-NN', '0.95')) == 'jannis'
 for c, k in (("3-NN", "Nn"), ("CART", "Ct")):
     for a, l in (("0.95", "A"), ("0.99", "B"), ("1.0", "C")):
