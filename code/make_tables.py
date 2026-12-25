@@ -376,6 +376,18 @@ chk = open(os.path.join(H, "check.log")).read().split("\n"); a, b = (next(l for 
 ra = open(os.path.join(H, "norounding_all.log")).read().strip().split("\n"); rr_ = [l.split() for l in ra if not l.startswith("finished")]; other = [(l[0], l[1]) for l in rr_ if l[3] != "same"]
 assert len(rr_) == 102 and len({(l[0], l[1], l[2]) for l in rr_}) == 102 and sorted((l[0], l[1], l[2]) for l in rr_ if l[3] != "same") == [("main", "madelon", "1"), ("main", "madelon", "5")]
 assert all(open(os.path.join(H, n)).read().strip().endswith("tie True") for n in ("madelon_tie.log", "madelon_tie5.log")); MAC.update(rawRuns=len(rr_), rawRunsSame=len(rr_) - len(other))
+cg = open(os.path.join(H, "check_grid.log")).read().split(); assert cg[:2] == ["largest", "|z|"] and float(cg[2]) < 2 ** 16; MAC["gridMax"] = f"{float(cg[2]):.0f}"
+bl = [[float(v) for v in l.split()[2:6]] for l in open(os.path.join(H, "scans2.log")).read().strip().split("\n")[1:]]; assert len(bl) == 12; MAC["blkLoss"] = f"{100 * (max(v[1] / min(v) for v in bl) - 1):.0f}"          # block 32 against 16, 32, 64, 128
+nf = {}
+for l in open(os.path.join(RES, "nofilter.jsonl")): v = json.loads(l); assert v["status"] == "ok"; nf.setdefault(v["dataset"], {}).setdefault(v["method"], []).append(v)
+assert set(nf) == {"scene", "madelon", "usps", "isolet", "gisette"} and all(len(v[m]) == 3 for v in nf.values() for m in ("SHARED", "SCAN"))
+assert all(len({json.dumps([r["R"], [z[1:3] for z in r["trace"]]]) for m in v for r in v[m]}) == 1 for v in nf.values())          # same ordered reduct and same Q in every step
+nfs = {d: float(np.median([r["time"] for r in v["SCAN"]]) / np.median([r["time"] for r in v["SHARED"]])) for d, v in nf.items()}; nfc = {d: (v["SCAN"][0]["below_100"], v["SCAN"][0]["numeric"]) for d, v in nf.items()}
+MAC["nfMean"] = f"{np.exp(np.mean(np.log(list(nfs.values())))):.2f}"; MAC["nfMin"] = f"{min(nfs.values()):.2f}"; MAC["nfMinName"] = min(nfs, key=nfs.get); MAC["nfMax"] = f"{max(nfs.values()):.2f}"
+for d, k in (("madelon", "Mad"), ("isolet", "Iso"), ("gisette", "Gis")): MAC[f"nf{k}Cut"], MAC[f"nf{k}All"] = (f"{q:,}".replace(",", r"\,") if q > 9999 else str(q) for q in nfc[d])
+MAC["nfGisN"] = str(nf["gisette"]["SCAN"][0]["n_train"]); MAC["nfGisS"], MAC["nfGisF"] = (f"{np.median([r['time'] for r in nf['gisette'][m]]):.0f}" for m in ("SHARED", "SCAN"))
+assert sum(v > 1 for v in nfs.values()) == 4 and nfs["gisette"] < 1        # "faster on the other four" in 5.3 and 6.2
+assert nfc["scene"][0] == nfc["usps"][0] == 0; print("nofilter", nfs, nfc)
 raw = open(os.path.join(H, "norounding.log")).read().strip().split("\n"); MAC["rawSame"] = sum(l.endswith("reduct True") for l in raw); assert len(raw) == 17 and [l.split()[0] for l in raw if l.endswith("reduct False")] == ["madelon"] and open(os.path.join(H, "madelon_tie.log")).read().strip().endswith("tie True")
 WORD = "zero one two three four five six seven eight nine".split()
 assert MAC["rndWins"] == 48 and MAC["accNnCLarge"] == 11 and MAC["resWins"] == 80  # sentences in 5.3 and 6.3 say "every"

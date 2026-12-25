@@ -39,7 +39,7 @@ print(frs3.reduce('SHARED', X, y, 0.25, 'min'))"
 | `code/frs3.py` | the four methods |
 | `code/fetch_data.py` | downloads all tables from OpenML, prepares them and compares them with `data_hashes.json` |
 | `code/run.py`, `unit.py` | the main experiments, one process for each run |
-| `code/accuracy.py`, `pairs.py`, `factors.py`, `scale.py`, `scale2.py`, `repeat.py`, `small.py`, `full.py` | the other experiments of Section 5 and the appendix |
+| `code/accuracy.py`, `pairs.py`, `factors.py`, `scale.py`, `scale2.py`, `repeat.py`, `small.py`, `full.py`, `nofilter.py` | the other experiments of Section 5 and the appendix |
 | `code/check.py`, `adv.py`, `verify_theory.py`, `verify_necessity.py`, `check_grid.py`, `norounding.py`, `norounding_all.py`, `madelon_tie.py`, `madelon_tie5.py` | tests of the implementation and of the theorems |
 | `code/tune.py` | choice of the parameters on the development tables |
 | `code/scans.py`, `scans2.py`, `scans3.py`, `scans4.py` | the variants of FA-FPR+ that we tried |

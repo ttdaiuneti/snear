@@ -1,0 +1,9 @@
+scene {'dataset': 'scene', 'columns': 299, 'numeric': 294, 'below_100': 0, 'min_distinct': 2089} |R| 46 SNEAR 0.143 s  FA-FPR+ 0.450 s  speed-up 3.14  same reduct and Q
+madelon {'dataset': 'madelon', 'columns': 500, 'numeric': 500, 'below_100': 169, 'min_distinct': 5} |R| 28 SNEAR 0.504 s  FA-FPR+ 1.578 s  speed-up 3.13  same reduct and Q
+.venv/lib/python3.9/site-packages/sklearn/datasets/_openml.py:1030: UserWarning: Version 1 of dataset USPS is inactive, meaning that issues have been found in the dataset. Try using a newer version from this URL: https://openml.org/data/v1/download/18805612/USPS.arff
+  warn(
+usps {'dataset': 'usps', 'columns': 256, 'numeric': 256, 'below_100': 0, 'min_distinct': 1617} |R| 49 SNEAR 4.823 s  FA-FPR+ 9.555 s  speed-up 1.98  same reduct and Q
+isolet {'dataset': 'isolet', 'columns': 617, 'numeric': 617, 'below_100': 41, 'min_distinct': 2} |R| 29 SNEAR 10.616 s  FA-FPR+ 18.553 s  speed-up 1.75  same reduct and Q
+.venv/lib/python3.9/site-packages/sklearn/datasets/_openml.py:1030: UserWarning: Version 1 of dataset gisette is inactive, meaning that issues have been found in the dataset. Try using a newer version from this URL: https://openml.org/data/v1/download/1594037/gisette.sparse_arff
+  warn(
+gisette {'dataset': 'gisette', 'columns': 5000, 'numeric': 5000, 'below_100': 1462, 'min_distinct': 1} |R| 21 SNEAR 105.193 s  FA-FPR+ 90.834 s  speed-up 0.86  same reduct and Q
